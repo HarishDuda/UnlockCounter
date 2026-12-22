@@ -44,8 +44,9 @@ class UnlockService : Service() {
             addAction(Intent.ACTION_SCREEN_OFF)   // finishes the time-per-unlock figure
             addAction(Intent.ACTION_DATE_CHANGED)
         }
-        if (Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, filter, RECEIVER_NOT_EXPORTED)
-        else registerReceiver(receiver, filter)
+        // Not for other apps. (Android 12 and older ignore the flag, but only the system
+        // can send these three broadcasts anyway.)
+        registerReceiver(receiver, filter, RECEIVER_NOT_EXPORTED)
         update()
     }
 
@@ -113,6 +114,14 @@ object Notifications {
         c, 0, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
     )
 
+    /** What a locked phone shows instead: no counts. */
+    private fun lockScreen(c: Context, channel: String, title: String): Notification =
+        Notification.Builder(c, channel)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setColor(c.getColor(R.color.widget_accent))
+            .setContentTitle(title)
+            .build()
+
     fun live(c: Context, s: Summary?): Notification =
         Notification.Builder(c, LIVE)
             .setSmallIcon(R.drawable.ic_notification)
@@ -120,6 +129,8 @@ object Notifications {
             .setContentTitle(if (s == null) "Counting unlocks" else "${s.today} unlocks today")
             .setContentText("Unlock Counter updates your widget live")
             .setContentIntent(openApp(c))
+            .setVisibility(Notification.VISIBILITY_PRIVATE)
+            .setPublicVersion(lockScreen(c, LIVE, "Counting unlocks"))
             .setOngoing(true)
             .setShowWhen(false)
             .build()
@@ -145,6 +156,8 @@ object Notifications {
             .setContentTitle(title)
             .setContentText(text)
             .setContentIntent(openApp(c))
+            .setVisibility(Notification.VISIBILITY_PRIVATE)
+            .setPublicVersion(lockScreen(c, NUDGE, "Unlock reminder"))
             .setAutoCancel(true)
             .build()
         c.getSystemService(NotificationManager::class.java).notify(NUDGE_ID, n)

@@ -9,7 +9,6 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
-import android.provider.Settings
 import android.text.InputType
 import android.view.Gravity
 import android.view.View
@@ -44,7 +43,6 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (intent.getBooleanExtra("test_reminder", false)) Notifications.sendTest(this)
 
         goal = number(Prefs.goal(this))
         resetHour = number(Prefs.resetHour(this))
@@ -94,7 +92,7 @@ class MainActivity : Activity() {
                 text("Unlock Counter needs Usage access to see when your phone is unlocked and which app " +
                     "you open first. Nothing leaves your phone.", 15, sub).withTopMargin(6),
                 pillButton("Allow usage access") {
-                    startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+                    startActivity(UnlockStats.usageAccessIntent(this@MainActivity))
                 }.withTopMargin(16),
             ))
             return

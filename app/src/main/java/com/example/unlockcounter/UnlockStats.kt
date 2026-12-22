@@ -47,6 +47,17 @@ object UnlockStats {
         ) == AppOpsManager.MODE_ALLOWED
     }
 
+    /**
+     * The Usage access screen, sent only to the phone's own (pre-installed) Settings app,
+     * so no other installed app can answer it with a look-alike screen.
+     */
+    fun usageAccessIntent(context: Context): Intent {
+        val i = Intent(android.provider.Settings.ACTION_USAGE_ACCESS_SETTINGS)
+        val system = context.packageManager.queryIntentActivities(i, PackageManager.MATCH_SYSTEM_ONLY).firstOrNull()
+        system?.activityInfo?.let { i.setClassName(it.packageName, it.name) }
+        return i
+    }
+
     /** Start of the "day" [daysAgo] days back, where a day begins at [resetHour]. */
     fun dayStart(now: Long, resetHour: Int, daysAgo: Int): Long = Calendar.getInstance().apply {
         timeInMillis = now

@@ -8,7 +8,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import android.provider.Settings
 import android.util.SizeF
 import android.widget.RemoteViews
 
@@ -69,7 +68,7 @@ class UnlockWidget : AppWidgetProvider() {
                 v.setTextViewText(R.id.ring_sub, "Tap to set up")
                 if (kind == Kind.LARGE) v.setTextViewText(R.id.goal, "Allow usage access")
                 v.setOnClickPendingIntent(R.id.root, PendingIntent.getActivity(
-                    c, 1, Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS), PendingIntent.FLAG_IMMUTABLE))
+                    c, 1, UnlockStats.usageAccessIntent(c), PendingIntent.FLAG_IMMUTABLE))
                 return v
             }
 
