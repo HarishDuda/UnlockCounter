@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:layout_width="88dp"
+            android:layout_height="88dp">
+
+            <ImageView
+                android:id="@+id/ring"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter" />
+
+            <TextView
+                android:id="@+id/count"
+                style="@style/RingCount"
+                android:layout_gravity="center"
+                android:text="0"
+                android:textSize="28sp" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="Unlocks today"
+                android:textColor="@color/widget_sub"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/goal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/widget_ink"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/ring_sub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/widget_sub"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:layout_weight="1"
+        android:background="@drawable/card_bg"
+        android:padding="10dp">
+
+        <ImageView
+            android:id="@+id/chart"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Unlocks over the last 7 days"
+            android:scaleType="fitXY" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal">
+
+        <LinearLayout style="@style/Tile">
+            <TextView android:id="@+id/t1l" style="@style/TileLabel" />
+            <TextView android:id="@+id/t1v" style="@style/TileValue" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Tile" android:layout_marginStart="6dp">
+            <TextView android:id="@+id/t2l" style="@style/TileLabel" />
+            <TextView android:id="@+id/t2v" style="@style/TileValue" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Tile" android:layout_marginStart="6dp">
+            <TextView android:id="@+id/t3l" style="@style/TileLabel" />
+            <TextView android:id="@+id/t3v" style="@style/TileValue" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal">
+
+        <LinearLayout style="@style/Tile">
+            <TextView android:id="@+id/t4l" style="@style/TileLabel" />
+            <TextView android:id="@+id/t4v" style="@style/TileValue" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Tile" android:layout_marginStart="6dp">
+            <TextView android:id="@+id/t5l" style="@style/TileLabel" />
+            <TextView android:id="@+id/t5v" style="@style/TileValue" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Tile" android:layout_marginStart="6dp">
+            <TextView android:id="@+id/t6l" style="@style/TileLabel" />
+            <TextView android:id="@+id/t6v" style="@style/TileValue" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/apps"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:paddingHorizontal="4dp"
+        android:textColor="@color/widget_sub"
+        android:textSize="12sp" />
+</LinearLayout>

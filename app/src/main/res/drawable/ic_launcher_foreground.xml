@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Unlock Counter icon: a progress ring around an open padlock. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Ring track -->
+    <path android:pathData="M54,30a24,24 0 1,1 0,48a24,24 0 1,1 0,-48"
+        android:strokeColor="#FFFFFF" android:strokeAlpha="0.28" android:strokeWidth="5" />
+    <!-- Progress: three quarters of the ring -->
+    <path android:pathData="M54,30A24,24 0 1,1 30,54"
+        android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" />
+    <!-- Open shackle -->
+    <path android:pathData="M48.5,52v-5a5.5,5.5 0 0,1 11,0v0.5"
+        android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" />
+    <!-- Lock body with keyhole -->
+    <path android:fillType="evenOdd" android:fillColor="#FFFFFF"
+        android:pathData="M47,52h14a3,3 0 0,1 3,3v10a3,3 0 0,1 -3,3h-14a3,3 0 0,1 -3,-3v-10a3,3 0 0,1 3,-3z M52.2,58a1.8,1.8 0 1,0 3.6,0a1.8,1.8 0 1,0 -3.6,0z M53.2,59.8h1.6v3.4h-1.6z" />
+</vector>
